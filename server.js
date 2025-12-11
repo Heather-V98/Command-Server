@@ -3,12 +3,12 @@ const fs = require('fs');
 
 const chatLogFile = 'chat.log';
 const serverLogFile = 'server.log';
-const adminPassword = 'supersecretpw'; // change this to whatever you want
+const adminPassword = 'supersecretpw'; 
 
 let clients = [];
 let clientCounter = 0;
 
-// Generic logger with timestamps
+// logger with timestamps
 function appendLog(file, message) {
   const timestamp = new Date().toISOString();
   fs.appendFile(file, `[${timestamp}] ${message}\n`, (err) => {
@@ -188,7 +188,7 @@ function handleUsernameChange(socket, args) {
   logChat(`Username changed: ${oldName} -> ${newName}`);
 }
 
-// /kick <username> <adminPassword>
+// /kick
 function handleKick(socket, args) {
   if (args.length !== 2) {
     const err = 'Usage: /kick <username> <adminPassword>';
